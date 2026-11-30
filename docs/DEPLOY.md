@@ -27,6 +27,12 @@ A felületek feliratai változhatnak, a lépések lényege ugyanaz.
 | `RECIPE_SESSION_SECRET` | legalább 32 véletlen karakter | előállítás: `openssl rand -base64 48` |
 | `RECIPE_IP_SALT` | legalább 16 véletlen karakter | előállítás: `openssl rand -base64 24` |
 
+Nem kötelező, csak ha egy másik alkalmazás (az életmód-app) le akarja kérni a recepteket a csak olvasó exportfelületen (`GET /api/export/recipes` és `GET /api/export/recipes/<slug>`):
+
+| Név | Érték | Megjegyzés |
+|---|---|---|
+| `RECIPE_EXPORT_TOKEN` | legalább 32 véletlen karakter | előállítás: `openssl rand -base64 48`; a kérőnek `Authorization: Bearer <token>` fejlécben kell küldenie; címben (`?token=`) nem fogadjuk. Ha nincs beállítva vagy rövid, az exportfelület **503**-at ad (a recept-oldalak nem érintettek); csere: új érték és redeploy |
+
 Fontos:
 
 - Egyik név elé se tegyél `NEXT_PUBLIC_` előtagot, az a böngészőbe is kikerülne.
@@ -111,6 +117,7 @@ Ez a lépés nem kötelező, az oldal nélküle is működik.
 | Tünet | Valószínű ok |
 |---|---|
 | a belépés 503-at ad | hiányzik vagy rövid a `RECIPE_ADMIN_PASSWORD`, a `RECIPE_SESSION_SECRET` (min. 32) vagy a `RECIPE_IP_SALT` (min. 16); javítás után redeploy |
+| az exportfelület 503-at ad | hiányzik vagy rövid (min. 32) a `RECIPE_EXPORT_TOKEN`; 401-et ad, ha a kérő tokenje más vagy nem `Bearer` fejlécben jön |
 | a főoldal vagy a mentés 500-at ad | hiányzik a `DATABASE_URL`, vagy a migráció (4. lépés) nem futott le |
 | a belépés 429-et ad | 15 percen belül 5 hibás jelszópróba érkezett ugyanarról a címről; 15 perc múlva magától oldódik |
 | a Vercel nem engedi a deployt a commit szerzője miatt | a commit szerzője a `teo69-dev` GitHub-fiók (noreply) címe legyen |

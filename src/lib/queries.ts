@@ -15,7 +15,7 @@ export type RecipeListItem = {
   imageUrl: string | null;
 };
 
-export async function listRecipes(q: string, page: number): Promise<{ items: RecipeListItem[]; total: number }> {
+export async function listRecipes(q: string, page: number): Promise<{ items: (RecipeListItem & { createdAt: Date })[]; total: number }> {
   const db = getDb();
   const pattern = searchPattern(q, MAX_QUERY_LENGTH);
   const where = pattern ? like(recipe.nameSearch, pattern) : undefined;
@@ -28,6 +28,7 @@ export async function listRecipes(q: string, page: number): Promise<{ items: Rec
         servings: recipe.servings,
         totalMinutes: recipe.totalMinutes,
         imageUrl: recipe.imageUrl,
+        createdAt: recipe.createdAt,
       })
       .from(recipe)
       .where(where)

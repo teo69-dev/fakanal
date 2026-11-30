@@ -14,6 +14,12 @@ export function sessionSecret(): string | undefined {
   return v && v.length >= MIN_SESSION_SECRET ? v : undefined;
 }
 
+/** The token of the read-only export (src/lib/export-auth.ts). Missing or shorter than MIN_SESSION_SECRET: the export answers 503. */
+export function exportToken(): string | undefined {
+  const v = process.env.RECIPE_EXPORT_TOKEN;
+  return v && v.length >= MIN_SESSION_SECRET ? v : undefined;
+}
+
 export function ipSalt(): string | undefined {
   const v = process.env.RECIPE_IP_SALT;
   return v && v.length >= MIN_IP_SALT ? v : undefined;
