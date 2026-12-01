@@ -1,5 +1,5 @@
-// The read-only export of the recipes (for the lifestyle app's import). It shows what the public pages of this site already show, in a fixed shape,
-// and nothing else: every field is named here ON PURPOSE, so a column added to the table later (an id, an internal key) is not exported by accident.
+// The read-only export of the recipes (for the lifestyle app's import). It shows what the public pages of this site already show, in a fixed shape, plus the time a recipe was created (`createdAt`, which the public pages
+// do not show; the importer uses it to mark the recipes that are new since its last import), and nothing else: every field is named here ON PURPOSE, so a column added to the table later (an id, an internal key) is not exported by accident.
 // `schemaVersion` is at the ROOT of every answer and rises only for a change that breaks a reader; adding a field does not raise it (readers ignore what they do not know).
 
 export const EXPORT_SCHEMA_VERSION = 1;

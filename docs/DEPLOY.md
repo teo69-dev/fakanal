@@ -31,7 +31,7 @@ Nem kötelező, csak ha egy másik alkalmazás (az életmód-app) le akarja kér
 
 | Név | Érték | Megjegyzés |
 |---|---|---|
-| `RECIPE_EXPORT_TOKEN` | legalább 32 véletlen karakter | előállítás: `openssl rand -base64 48`; a kérőnek `Authorization: Bearer <token>` fejlécben kell küldenie; címben (`?token=`) nem fogadjuk. Ha nincs beállítva vagy rövid, az exportfelület **503**-at ad (a recept-oldalak nem érintettek); csere: új érték és redeploy |
+| `RECIPE_EXPORT_TOKEN` | legalább 32, ajánlott 48 vagy több véletlen karakter (a hibás tokenre nincs próbálkozás-korlát: a token hossza a védelem) | előállítás: `openssl rand -base64 48`; a kérőnek `Authorization: Bearer <token>` fejlécben kell küldenie; címben (`?token=`) nem fogadjuk. Ha nincs beállítva vagy rövid, az exportfelület **503**-at ad (a recept-oldalak nem érintettek); csere: új érték és redeploy |
 
 Fontos:
 
